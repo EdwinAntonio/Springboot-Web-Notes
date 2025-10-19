@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Document</title>
+</head>
+<body>
+    <h1 th:text="${usersList[1].address}"></h1>
+    <h1 th:text="${usersList[0].name != null ? usersList[2].name : 'No tiene nombre'}"></h1>
+
+    <table th:if="${not usersList.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Escuderia</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user: ${usersList}">
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.lastName}"></td>
+                <!-- <td th:text="${user.address}"></td> -->
+                <td th:text="${user.address.isEmpty() ? 'Sin Escuderia' : user.address}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/api/list}">ver listas</a>
+</body>
+</html>
